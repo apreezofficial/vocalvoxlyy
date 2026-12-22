@@ -104,7 +104,10 @@ class Narrator:
     def _postprocess(self, samples, options):
         sr = self.sample_rate
         if options.pitch:
-            import librosa
+            try:
+                import librosa
+            except ImportError as error:
+                raise SynthesisError("Pitch adjustment needs librosa: pip install librosa") from error
 
             samples = librosa.effects.pitch_shift(samples, sr=sr, n_steps=options.pitch)
         samples = change_speed(samples, sr, options.speed)
