@@ -100,3 +100,10 @@ def test_public_address_requires_a_key(monkeypatch):
     monkeypatch.delenv("VOCALVOXLYY_API_KEY", raising=False)
     with pytest.raises(VocalVoxlyyError):
         serve(host="0.0.0.0")
+
+
+def test_studio_is_served_with_a_strict_policy(client):
+    page = client.get("/studio/")
+    assert page.status_code == 200 and "Studio" in page.text
+    assert "default-src 'self'" in page.headers["content-security-policy"]
+    assert client.get("/studio/studio.js").status_code == 200
