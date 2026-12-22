@@ -138,6 +138,8 @@ def create_app(backend_factory=None, device=None, api_key=None, rate_limit=None,
                     return refuse(401, "Missing or wrong API key.")
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
+        if request.url.path.startswith("/studio"):
+            response.headers["Content-Security-Policy"] = "default-src 'self'; media-src 'self' blob:"
         return response
 
     app.add_middleware(CORSMiddleware, allow_origins=origins, allow_origin_regex=local_origin,

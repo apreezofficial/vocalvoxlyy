@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VocalVoxlyy Studio</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header>
+    <h1>VocalVoxlyy <span>Studio</span></h1>
+    <label class="key">API key <input id="api-key" type="password" placeholder="only if the server needs one" autocomplete="off"></label>
+  </header>
+  <p class="notice">Everything is processed by your local server. Generated audio is synthetic: say so when you share it, and never imitate someone without permission.</p>
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <main>
+    <section aria-labelledby="h-create">
+      <h2 id="h-create">1. Register a voice</h2>
+      <p>Read the sentences aloud in a quiet room (10 to 30 seconds in total), or choose audio files.</p>
+      <ol id="sentences"></ol>
+      <canvas id="waveform" width="600" height="80" aria-label="Recording waveform"></canvas>
+      <div class="row">
+        <button id="record">Record</button>
+        <label class="file">Add audio files <input id="files" type="file" accept="audio/*" multiple></label>
+      </div>
+      <ul id="clips"></ul>
+      <label>Voice name <input id="name" maxlength="64" placeholder="precious"></label>
+      <label class="check"><input id="consent" type="checkbox"> <span id="consent-text"></span></label>
+      <button id="create" class="primary">Create voice</button>
+    </section>
+
+    <section aria-labelledby="h-voices">
+      <h2 id="h-voices">2. Voice profiles</h2>
+      <ul id="voices"></ul>
+      <label class="file">Import .voxlyy <input id="import" type="file" accept=".voxlyy"></label>
+    </section>
+
+    <section aria-labelledby="h-speak">
+      <h2 id="h-speak">3. Narrate</h2>
+      <label>Voice <select id="voice"></select></label>
+      <label>Text <textarea id="text" rows="7">This sentence was never recorded before.</textarea></label>
+      <label>Speed <output id="speed-value">1.0</output><input id="speed" type="range" min="0.5" max="2" step="0.05" value="1"></label>
+      <label>Volume <output id="volume-value">1.0</output><input id="volume" type="range" min="0" max="2" step="0.05" value="1"></label>
+      <label>Pitch (semitones) <output id="pitch-value">0</output><input id="pitch" type="range" min="-6" max="6" step="0.5" value="0"></label>
+      <div class="row">
+        <button id="generate" class="primary">Generate</button>
+        <button id="cancel" disabled>Cancel</button>
+      </div>
+      <progress id="progress" max="1" value="0"></progress>
+      <audio id="player" controls></audio>
+      <div class="row">
+        <button id="save-wav" disabled>Export WAV</button>
+        <button id="save-mp3" disabled>Export MP3</button>
+      </div>
+    </section>
+  </main>
+  <script src="studio.js" type="module"></script>
+</body>
+</html>
