@@ -118,7 +118,8 @@ def enroll(name, recordings, consent, backend, language="en", progress=None):
 
     if progress:
         progress("consistency", 1, 1)
-    similarity = speaker_consistency(prepared.clips, prepared.sample_rate, backend)
+    with backend.lock:
+        similarity = speaker_consistency(prepared.clips, prepared.sample_rate, backend)
     if similarity is not None and similarity < MIN_SPEAKER_SIMILARITY:
         message = ("The recordings do not sound like the same speaker "
                    f"(similarity {similarity:.2f}). Use recordings of one person only.")
@@ -126,7 +127,8 @@ def enroll(name, recordings, consent, backend, language="en", progress=None):
 
     if progress:
         progress("embed", 1, 1)
-    tensors = backend.create_conditioning(prepared.samples, prepared.sample_rate)
+    with backend.lock:
+        tensors = backend.create_conditioning(prepared.samples, prepared.sample_rate)
     profile = VoiceProfile(
         name=name,
         model=backend.name,
