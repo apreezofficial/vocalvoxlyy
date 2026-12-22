@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+node_modules/
+.next/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+# never commit voices, recordings, generated audio or model weights
+*.voxlyy
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+*.webm
+*.safetensors
+*.pt
+*.bin
+/models_cache/
+/outputs/
