@@ -1,0 +1,27 @@
+{
+  "name": "vocalvoxlyy",
+  "version": "0.1.0",
+  "description": "JavaScript/TypeScript client for a local or self-hosted VocalVoxlyy server",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/apreezofficial/vocalvoxlyy.git", "directory": "packages/javascript" },
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "files": ["dist", "README.md"],
+  "exports": {
+    ".": {
+      "types": "./dist/node.d.ts",
+      "browser": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "node": "./dist/node.js",
+      "default": "./dist/index.js"
+    },
+    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "peerDependencies": { "react": ">=18" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "devDependencies": { "typescript": "^5.7.0", "@types/node": "^22.0.0", "@types/react": "^18.0.0" }
+}
