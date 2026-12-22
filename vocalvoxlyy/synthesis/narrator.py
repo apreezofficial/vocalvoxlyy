@@ -55,7 +55,6 @@ class Narrator:
                                  f"and cannot be used with '{self.backend.name}'.")
         self.cache = AudioCache() if cache is True else (cache or None)
         self.defaults = SynthesisOptions(**defaults).validate()
-        self._lock = threading.Lock()
         self._cancel = threading.Event()
 
     @classmethod
@@ -95,7 +94,7 @@ class Narrator:
             cached = self.cache.get(key)
             if cached is not None:
                 return cached
-        with self._lock:  # one model, one generation at a time
+        with self.backend.lock:  # one model, one generation at a time
             samples = self.backend.synthesize(self.voice.profile.tensors, chunk,
                                               temperature=options.temperature, seed=options.seed)
         if key:

@@ -20,6 +20,8 @@ class Backend:
     device: str = "cpu"
     #: Longest text passed to :meth:`synthesize` in one call.
     max_chunk_chars: int = 250
+    #: Held around every model call: backends are shared and not thread-safe.
+    lock = threading.RLock()
 
     def create_conditioning(self, samples: np.ndarray, sample_rate: int) -> dict:
         raise NotImplementedError
