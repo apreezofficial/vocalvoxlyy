@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vocalvoxlyy"
+version = "0.1.0"
+description = "Record once. Speak anything. Local, open-source voice cloning and narration."
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+license = { text = "MIT" }
+authors = [{ name = "apreezofficial" }]
+keywords = ["tts", "voice-cloning", "speech-synthesis", "narration"]
+dependencies = [
+    "numpy>=1.24",
+    "soundfile>=0.12",
+    "safetensors>=0.4",
+    "num2words>=0.5.12",
+]
+
+[project.optional-dependencies]
+# Runtime for the default model. The chatterbox package itself is installed by
+# `vocalvoxlyy setup` from a pinned commit, without its demo-only dependencies.
+chatterbox = [
+    "numpy>=1.24,<2",
+    "torch==2.6.0",
+    "torchaudio==2.6.0",
+    "transformers==5.2.0",
+    "diffusers==0.29.0",
+    "librosa==0.11.0",
+    "s3tokenizer",
+    "conformer==0.3.2",
+    "pyloudnorm",
+    "omegaconf",
+    "resemble-perth>=1.0.0",
+    "setuptools<81",
+    "huggingface_hub",
+    "spacy-pkuseg",
+    "pykakasi",
+]
+record = ["sounddevice>=0.4.6"]
+server = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+vocalvoxlyy = "vocalvoxlyy.cli:main"
+
+[project.urls]
+Repository = "https://github.com/apreezofficial/vocalvoxlyy"
+
+[tool.setuptools.packages.find]
+include = ["vocalvoxlyy*"]
+
+[tool.setuptools.package-data]
+"vocalvoxlyy.server" = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["model: needs the downloaded speech model (slow)"]
