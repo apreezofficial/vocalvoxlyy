@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Build the SDK, serve the repository root on localhost, and open this file. -->
+<meta charset="utf-8" />
+<title>VocalVoxlyy browser example</title>
+<input id="voice" value="precious" />
+<textarea id="text">Welcome to my application.</textarea>
+<button id="speak">Speak</button>
+<script type="module">
+  import { Narrator } from "../../packages/javascript/dist/index.js";
+
+  const value = (id) => document.getElementById(id).value;
+  document.getElementById("speak").onclick = async () => {
+    const narrator = await Narrator.load(value("voice"));
+    await narrator.speak(value("text"));
+  };
+</script>
